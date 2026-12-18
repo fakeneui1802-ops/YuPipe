@@ -1,0 +1,11 @@
+﻿# local / build
+local.properties
+**/build/
+**/.gradle/
+**/.idea/
+**/.kotlin/
+**/.cxx/
+**/*.iml
+.DS_Store
+*.keystore
+*.jks
