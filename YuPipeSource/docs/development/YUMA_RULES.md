@@ -1,6 +1,6 @@
-# Yuma Rules
+# YuPipe Rules
 
-This document defines the mandatory engineering rules for YumaPlayer.
+This document defines the mandatory engineering rules for YuPipe.
 
 These rules apply to all contributions, whether written by human contributors or AI assistants.
 
@@ -46,8 +46,8 @@ If a rule conflicts with an implementation, the rule takes precedence.
 
 ## 3. UI & Design System (YDS)
 
-- **YDS Is the Source of Truth:** New UI components and screens must follow Yuma Design System. Do not introduce screen-specific design patterns unless they become part of YDS.
-- **Use Yuma UI Kit:** Prefer Yuma UI Kit components over raw Material 3 components. Direct Material components should only be used when no Yuma equivalent exists or within Yuma UI Kit implementations.
+- **YDS Is the Source of Truth:** New UI components and screens must follow YuPipe Design System. Do not introduce screen-specific design patterns unless they become part of YDS.
+- **Use YuPipe UI Kit:** Prefer YuPipe UI Kit components over raw Material 3 components. Direct Material components should only be used when no YuPipe equivalent exists or within YuPipe UI Kit implementations.
 - **No Material Dividers:** Never use `HorizontalDivider` or `VerticalDivider`. Separate content using spacing tokens and surface color contrast.
 - **No Card-in-Card Nesting:** Never nest a `Card` inside another `Card`. Use surface elevation or container fills.
 - **Glass Effect Restrictions:** Translucency and blur effects are permitted ONLY for Overlay surfaces (Player bar, Bottom Sheets, Dialogs).
@@ -100,7 +100,7 @@ If a rule conflicts with an implementation, the rule takes precedence.
 
 - **Single-Root Screen Requirement:** Every screen Composable must have exactly one root layout container (`Scaffold` or `Box`). Placing toolbars (`TopAppBar`), dialogs, or overlay layers as sibling nodes outside the screen's root container is strictly prohibited (multi-root breaks parent `NavHost` measurement constraints and touch gesture dispatch).
 - **Mandatory ScrollBehavior Wiring:** If a screen accepts a `scrollBehavior: TopAppBarScrollBehavior` parameter, it MUST be passed to the top bar (`TopAppBar(..., scrollBehavior = scrollBehavior)`). Dangling unattached scroll behavior parameters lock or desynchronize parent `nestedScroll` connections.
-- **TopAppBar Alignment in Free-Form Screens:** On screens utilizing free-form overlays (e.g. `Box` with `LazyColumn` and `YumaMorphingHeader`), the `TopAppBar` must be placed inside the common root `Box` with explicit `Modifier.align(Alignment.TopCenter)` above the content lists.
+- **TopAppBar Alignment in Free-Form Screens:** On screens utilizing free-form overlays (e.g. `Box` with `LazyColumn` and `YuPipeMorphingHeader`), the `TopAppBar` must be placed inside the common root `Box` with explicit `Modifier.align(Alignment.TopCenter)` above the content lists.
 - **BackHandler Cascading Hierarchy:** The top-level player `BackHandler` must never be disabled via child overlay flags (`!isLyricsVisible`, `!isOverlayVisible`). Back navigation must cascade strictly from top to bottom:
   1. Dismiss open modal overlays (lyrics, queue).
   2. Collapse the expanded player sheet.

@@ -1,6 +1,6 @@
-# YumaPlayer Architecture Overview
+# YuPipe Architecture Overview
 
-This document outlines the architectural blueprint of YumaPlayer. The application is built following **Clean Architecture** principles combined with **Unidirectional Data Flow (UDF)**, ensuring high testability, feature isolation, and strict separation of concerns.
+This document outlines the architectural blueprint of YuPipe. The application is built following **Clean Architecture** principles combined with **Unidirectional Data Flow (UDF)**, ensuring high testability, feature isolation, and strict separation of concerns.
 
 ---
 
@@ -43,7 +43,7 @@ To keep the codebase maintainable as it grows, all modules and layers must stric
 
 ### Presentation Layer (`:app` UI + `:designsystem`)
 - **Responsibilities:** Declarative Jetpack Compose UI rendering, visual state representation, and user input handling.
-- **Components:** Screens under `:app` (`ui/screens/`, `ui/player/player_0/`), Yuma UI Kit + YDS tokens in `:designsystem`, ViewModels (`StateFlow<UiState>`), `UiIntent`, `UiEffect`.
+- **Components:** Screens under `:app` (`ui/screens/`, `ui/player/player_0/`), YuPipe UI Kit + YDS tokens in `:designsystem`, ViewModels (`StateFlow<UiState>`), `UiIntent`, `UiEffect`.
 
 ### Domain Layer (colocated `:app` domain packages + `:core` contracts + `:core:audio-dsp` DSP)
 - **Responsibilities:** Pure business rules, application use cases, and core data structures.
@@ -60,13 +60,13 @@ To keep the codebase maintainable as it grows, all modules and layers must stric
   - `playback/engine/PlayerEngineHolder`: ExoPlayer instances, audio decks, connection pools, caches, load control, and renderers.
   - `playback/session/ServiceSessionHolder`: MediaLibrarySession, notifications, and foreground service management.
   - `playback/host/ServiceConfigCollector`: DataStore preferences, metadata state flows, and Together room/session state.
-  - Stream resolving is isolated in specialist classes (`FlacPlaybackResolver`, `YtPlaybackResolver`, `DiskCacheDataSpecProbe`, `MemoryPlaybackUrlPolicy`, `PlaybackFormatPersist`, `ArchiveTuneExtractorSpec`, `PlaybackSpecSupport`). YouTube in-memory stream URLs are unified in `utils.StreamUrlCache` (keyed by `mediaId`, storing `url`, `itag`, expiry with 60s margin, and `authFingerprint`), shared between playback and prefetch pipelines.
+  - Stream resolving is isolated in specialist classes (`FlacPlaybackResolver`, `YtPlaybackResolver`, `DiskCacheDataSpecProbe`, `MemoryPlaybackUrlPolicy`, `PlaybackFormatPersist`, `YuPipeExtractorSpec`, `PlaybackSpecSupport`). YouTube in-memory stream URLs are unified in `utils.StreamUrlCache` (keyed by `mediaId`, storing `url`, `itag`, expiry with 60s margin, and `authFingerprint`), shared between playback and prefetch pipelines.
   - Queue management is decoupled into `QueuePlayOrchestrator`, `QueueMutationCommands`, and `TogetherGuestCoordinator`. Together room coordination behavior (`applyHostControl`, `applyHostAddTrack`, `buildTogetherRoomState`, `applyRemoteRoomState`) is encapsulated in `playback/together/ServiceTogetherCoordinator`.
   - External integrations are isolated in `playback/discord/` and `playback/history/`. `ServicePlaybackHistoryCoordinator` owns the service-local history session state and pending jobs; `PlaybackHistoryTracker` and `PlaybackHistoryStore` retain tracking and persistence behavior.
 
 #### Spotify Queue Lazy Matching (forward + backward)
 
-YumaPlayer uses two complementary Spotify queue strategies depending on the entry point:
+YuPipe uses two complementary Spotify queue strategies depending on the entry point:
 - **Placeholder queue (`spotifyAwareQueue` / `SpotifyPlaceholderQueue`):** used when playing Spotify playlists/albums represented as `spotify:<trackId>` placeholders (`SpotifyPlaylistScreen`, `LibrarySpotifyPlaylistsScreen`, `SpotifyHomeScreen`). It queues the full list up front without paging and resolves placeholders on demand (see `docs/development/PLAYLIST_COPY.md`).
 - **Lazy-paged queues (`SpotifyTracksQueue`, `SpotifyLikedSongsQueue`, `SpotifyPlaylistQueue`):** share `SpotifyLazyTrackMatcher` for resolving Spotify entries into Media3 items with forward and backward paging (used by `SpotifyAlbumScreen`, `SpotifyMenus`, and `SpotifyHomeScreen` track/liked flows). Source adapters still own their transport (liked-tracks pages, playlist GraphQL pages, or a caller-provided custom order) and retain their public constructors.
 

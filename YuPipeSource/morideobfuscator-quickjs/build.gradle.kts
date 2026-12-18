@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "re.muwmix.yuma.obfuscator.quickjs"
+    namespace = "com.neui.yupipe.obfuscator.quickjs"
     compileSdk = 37
 
     defaultConfig {

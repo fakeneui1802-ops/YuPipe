@@ -1,5 +1,5 @@
-/*
- * Copyright (C) 2026 MuwMix <https://github.com/MuwMx> (YumaPlayer)
+﻿/*
+ * Copyright (C) 2026 MuwMix <https://github.com/MuwMx> (YuPipe)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -9,7 +9,7 @@
 
 
 //
-// Created by muwmix on 11/10/26.
+// YuPipe audio filter
 //
 
 #ifndef YUMAPLAYER_DJ_FILTER_H
@@ -23,7 +23,7 @@
 #include <cmath>
 #include <algorithm>
 
-namespace yuma::dsp {
+namespace yupipe::dsp {
 
     struct BiquadState {
         double x1 = 0.0, x2 = 0.0;
@@ -57,4 +57,4 @@ namespace yuma::dsp {
             BiquadState* shelf_state
     );
 
-} // namespace yuma::dsp
+} // namespace yupipe::dsp

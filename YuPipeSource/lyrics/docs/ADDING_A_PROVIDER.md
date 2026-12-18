@@ -1,10 +1,10 @@
-# Adding a New Lyrics Provider
+﻿# Adding a New Lyrics Provider
 
 This guide walks you through adding a new lyrics source to this repository.
 
 ## Overview
 
-Each provider lives in its own Gradle submodule under the `lyrics/` directory. Providers are pure JVM libraries — no Android dependencies. They use **Ktor** for HTTP and **Kotlinx Serialization** for JSON parsing.
+Each provider lives in its own Gradle submodule under the `lyrics/` directory. Providers are pure JVM libraries â€” no Android dependencies. They use **Ktor** for HTTP and **Kotlinx Serialization** for JSON parsing.
 
 ## Step-by-Step
 
@@ -12,9 +12,9 @@ Each provider lives in its own Gradle submodule under the `lyrics/` directory. P
 
 ```
 lyrics/yourprovider/
-├── build.gradle.kts
-└── src/main/kotlin/moe/rukamori/archivetune/yourprovider/
-    └── YourProvider.kt
+â”œâ”€â”€ build.gradle.kts
+â””â”€â”€ src/main/kotlin/com.neui.yupipe/yourprovider/
+    â””â”€â”€ YourProvider.kt
 ```
 
 ### 2. Create `build.gradle.kts`
@@ -52,12 +52,12 @@ Add your module to **two** files:
 include(":yourprovider")
 ```
 
-**`../settings.gradle.kts`** (in the main ArchiveTune repo, on the `feat/lyrics-submodule` branch):
+**`../settings.gradle.kts`** (in the main YuPipe repo, on the `feat/lyrics-submodule` branch):
 ```kotlin
 include(":lyrics:yourprovider")
 ```
 
-**`../app/build.gradle.kts`** (in the main ArchiveTune repo):
+**`../app/build.gradle.kts`** (in the main YuPipe repo):
 ```kotlin
 implementation(project(":lyrics:yourprovider"))
 ```
@@ -69,7 +69,7 @@ Create a singleton object that exposes `getLyrics()` and optionally `getAllLyric
 **Simple pattern** (one endpoint, returns lyrics as string):
 
 ```kotlin
-package com.muwmx.yuma.yourprovider
+package com.neui.yupipe.yourprovider
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -127,14 +127,14 @@ data class LyricsResponse(
 Once the module is registered, create a provider wrapper in the app module at:
 
 ```
-app/src/main/kotlin/moe/rukamori/archivetune/lyrics/YourProvider.kt
+app/src/main/kotlin/com.neui.yupipe/lyrics/YourProvider.kt
 ```
 
 ```kotlin
-package com.muwmx.yuma.lyrics
+package com.neui.yupipe.lyrics
 
 import android.content.Context
-import com.muwmx.yuma.yourprovider.YourProvider
+import com.neui.yupipe.yourprovider.YourProvider
 
 object YourProvider : LyricsProvider {
     override val name = "Your Provider"
@@ -179,11 +179,11 @@ private val baseProviders =
 Use `@Serializable` data classes for your response models. Place them in a `models/` subdirectory if you have more than one:
 
 ```
-lyrics/yourprovider/src/main/kotlin/moe/rukamori/archivetune/yourprovider/
-├── YourProvider.kt
-└── models/
-    ├── SearchResponse.kt
-    └── LyricsResponse.kt
+lyrics/yourprovider/src/main/kotlin/com.neui.yupipe/yourprovider/
+â”œâ”€â”€ YourProvider.kt
+â””â”€â”€ models/
+    â”œâ”€â”€ SearchResponse.kt
+    â””â”€â”€ LyricsResponse.kt
 ```
 
 ### 7. Duration matching
@@ -205,7 +205,7 @@ Add unit tests under `src/test/kotlin/`. Run them with:
 | Use `object` singleton (not `class`) | Stateless, no injection needed |
 | Return `Result<String>` from `getLyrics()` | Consistent error handling across providers |
 | Name the file after the provider | e.g. `KuGou.kt`, `LrcLib.kt` |
-| Package format: `com.muwmx.yuma.<name>` | Matches existing convention |
+| Package format: `com.neui.yupipe.<name>` | Matches existing convention |
 | Timeout at 15s for requests | Prevents hanging in the lyrics pipeline |
 | No Android imports | These are JVM libraries |
 
@@ -214,4 +214,4 @@ Add unit tests under `src/test/kotlin/`. Run them with:
 1. Commit your changes to a feature branch on your fork
 2. Open a pull request using the PR template
 3. The PR will be reviewed and, if accepted, merged into `main`
-4. Once merged, the main ArchiveTune repo's submodule reference will be updated
+4. Once merged, the main YuPipe repo's submodule reference will be updated

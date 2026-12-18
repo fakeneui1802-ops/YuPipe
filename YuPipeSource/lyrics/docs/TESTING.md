@@ -1,4 +1,4 @@
-# Testing
+﻿# Testing
 
 ## Running Tests
 
@@ -21,8 +21,8 @@ Run tests for all providers:
 Place tests in `src/test/kotlin/` matching the provider's package:
 
 ```
-kugou/src/test/kotlin/moe/rukamori/archivetune/kugou/
-└── KuGouTest.kt
+kugou/src/test/kotlin/com.neui.yupipe/kugou/
+â””â”€â”€ KuGouTest.kt
 ```
 
 ### Mocking HTTP requests
@@ -85,4 +85,4 @@ class MyProviderTest {
 
 ### CI
 
-Tests run automatically on every PR via GitHub Actions. The CI configuration mirrors the parent ArchiveTune project's JVM test setup.
+Tests run automatically on every PR via GitHub Actions. The CI configuration mirrors the parent YuPipe project's JVM test setup.

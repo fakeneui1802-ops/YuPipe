@@ -1,0 +1,119 @@
+/*
+ * YuPipe (2026) | Modified work by MuwMix
+ * YuPipe (2026) | Original work by © Rukamori
+ * GPL-3.0 License | Contributors: see git history
+ */
+
+package com.neui.yupipe.ui.player.player_0
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.neui.yupipe.canvas.CanvasSource
+import com.neui.yupipe.canvas.models.CanvasArtwork
+import com.neui.yupipe.constants.YuPipeCanvasKey
+import com.neui.yupipe.constants.CanvasSourceKey
+import com.neui.yupipe.ui.player.CanvasArtworkPlaybackCache
+import com.neui.yupipe.ui.player.resolveCanvasArtworkForPlayback
+import com.neui.yupipe.utils.rememberPreference
+import timber.log.Timber
+
+@Stable
+class PlayerCanvasState internal constructor(
+    val isCanvasEnabled: Boolean,
+    artwork: CanvasArtwork?,
+) {
+    var artwork by mutableStateOf(artwork)
+        internal set
+
+    val primaryUrl: String?
+        get() = artwork?.preferredAnimationUrl
+
+    val fallbackUrl: String?
+        get() = artwork?.let { it.videoUrl.takeIf { url -> url != it.preferredAnimationUrl } }
+}
+
+internal fun hasCanvasMetadata(songTitle: String?, artistName: String?): Boolean =
+    !songTitle.isNullOrBlank() || !artistName.isNullOrBlank()
+
+@Composable
+fun rememberPlayerCanvasState(
+    mediaId: String?,
+    songTitle: String?,
+    artistName: String?,
+    suppressCanvas: Boolean = false,
+): PlayerCanvasState {
+    val (isCanvasEnabled) = rememberPreference(YuPipeCanvasKey, defaultValue = false)
+    val (canvasSourcePreference) = rememberPreference(CanvasSourceKey, defaultValue = CanvasSource.ALL.name)
+    val canvasSource = remember(canvasSourcePreference) { CanvasSource.fromPreference(canvasSourcePreference) }
+    val effectiveCanvasEnabled = isCanvasEnabled && !suppressCanvas
+    val canvasState = remember(mediaId, effectiveCanvasEnabled, canvasSource) {
+        PlayerCanvasState(effectiveCanvasEnabled, null)
+    }
+
+    val hasMetadata = hasCanvasMetadata(songTitle, artistName)
+    val currentTitle by rememberUpdatedState(songTitle)
+    val currentArtist by rememberUpdatedState(artistName)
+
+    LaunchedEffect(isCanvasEnabled, suppressCanvas, canvasSource, mediaId, hasMetadata) {
+        Timber.tag("PlayerCanvas").d("Lookup trigger: isCanvasEnabled=$isCanvasEnabled, suppressCanvas=$suppressCanvas, source=$canvasSource, mediaId=$mediaId, title=$currentTitle, artist=$currentArtist")
+        if (suppressCanvas) {
+            canvasState.artwork = null
+            Timber.tag("PlayerCanvas").d("Canvas suppressed by higher-priority YouTube video")
+            return@LaunchedEffect
+        }
+        if (!isCanvasEnabled) {
+            canvasState.artwork = null
+            Timber.tag("PlayerCanvas").d("Canvas is disabled in settings (archiveTuneCanvas = false)")
+            return@LaunchedEffect
+        }
+        if (mediaId.isNullOrBlank()) {
+            canvasState.artwork = null
+            Timber.tag("PlayerCanvas").d("mediaId is null or blank, skipping lookup")
+            return@LaunchedEffect
+        }
+        if (canvasState.artwork != null && canvasSource.accepts(canvasState.artwork?.source)) {
+            return@LaunchedEffect
+        }
+
+        val cached =
+            withContext(Dispatchers.IO) {
+                CanvasArtworkPlaybackCache.get(mediaId = mediaId, source = canvasSource)
+            }
+        if (cached != null) {
+            Timber.tag("PlayerCanvas").d("Cache hit for $mediaId: primaryUrl=${cached.preferredAnimationUrl}, fallbackUrl=${cached.videoUrl}")
+            canvasState.artwork = cached
+            return@LaunchedEffect
+        }
+
+        if (!hasMetadata) {
+            canvasState.artwork = null
+            Timber.tag("PlayerCanvas").d("Metadata missing for $mediaId, waiting for metadata...")
+            return@LaunchedEffect
+        }
+
+        canvasState.artwork = null
+        Timber.tag("PlayerCanvas").d("Cache miss, resolving from network for '$currentTitle' by '$currentArtist' (mediaId=$mediaId, source=$canvasSource)...")
+        val resolved =
+            resolveCanvasArtworkForPlayback(
+                mediaId = mediaId,
+                songTitleRaw = currentTitle ?: "",
+                artistNameRaw = currentArtist ?: "",
+                storefront = "us",
+                requireVertical = false,
+                allowNetwork = true,
+                source = canvasSource,
+            )
+        Timber.tag("PlayerCanvas").i("Resolved result for $mediaId: ${if (resolved != null) "primaryUrl=${resolved.preferredAnimationUrl}, videoUrl=${resolved.videoUrl}" else "null"}")
+        canvasState.artwork = resolved
+    }
+
+    return canvasState
+}

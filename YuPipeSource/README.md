@@ -4,35 +4,35 @@ This folder is the YuPipe app workspace.
 
 ## What's inside
 
-- YumaPlayer-based multi-module Android project, rebranded as **YuPipe**.
-- rameworks/newpipe/ contains the full NewPipe source as the second framework reference/codebase.
-- eferences/ contains the original source zip files.
+- YuPipe-based multi-module Android project (rebranded/renamed to YuPipe).
+- `frameworks/newpipe/` contains the full NewPipe source as the second framework reference/codebase.
+- `references/` contains the original source zip files.
 
 ## Identity
 
 - App name: YuPipe
-- Application ID: `com.neui.yupipe`e.muwmix.yupipe
-- Namespace: e.muwmix.yuma (kept for source-package compatibility)
+- Application ID: `com.neui.yupipe`
+- Namespace: `com.neui.yupipe`
 - Version: 0.1.0 (1)
 
 ## Frameworks
 
-### 1) YumaPlayer (base)
+### 1) YuPipe (base)
 - Kotlin + Jetpack Compose
 - Media3 playback
-- Modular architecture (core, database, designsystem, lyrics providers, Spotify/FLAC/canvas/etc.)
+- Modular architecture (`core`, `database`, `designsystem`, lyrics providers, Spotify/FLAC/canvas/etc.)
 
 ### 2) NewPipe (integrated framework reference)
-- NewPipe app source at rameworks/newpipe/
-- NewPipe Extractor dependency already used by core/innertube (com.github.TeamNewPipe:NewPipeExtractor)
+- NewPipe app source at `frameworks/newpipe/`
+- NewPipe Extractor dependency already used by `core/innertube` (`com.github.TeamNewPipe:NewPipeExtractor`)
 
 ## Build
 
-`ash
+```bash
 ./gradlew :app:assembleDebug
-`
+```
 
 Requirements:
 - JDK 21
-- Android SDK platform 35 + build-tools 35.0.0
-- Android NDK + CMake (project builds native libs yuma_analysis and yumapass)
+- Android SDK platform 37 + build-tools
+- Android NDK + CMake (project builds native libs `yupipe_analysis` and `yupipe_media`)

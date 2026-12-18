@@ -1,26 +1,26 @@
-# Architectural Decision Records (ADRs)
+﻿# Architectural Decision Records (ADRs)
 
-This document records the major architectural, design, and technical decisions made for YumaPlayer. 
+This document records the major architectural, design, and technical decisions made for YuPipe. 
 Each record captures the context, decision, rationale, and consequences of a key architectural choice.
 
 ---
 
 ## Index of Decisions
 
-- **[ADR-001](#adr-001-material-3-expressive-ui-foundation)** — Material 3 Expressive as the UI Foundation
-- **[ADR-002](#adr-002-hct-hue-chroma-tone-color-engine)** — HCT (Hue-Chroma-Tone) Color Engine for Dynamic Theming
-- **[ADR-003](#adr-003-unidirectional-data-flow-udf--stateflow)** — Unidirectional Data Flow (UDF) & StateFlow
-- **[ADR-004](#adr-004-androidx-media3-as-exclusive-playback-engine)** — AndroidX Media3 as Exclusive Playback Engine
-- **[ADR-005](#adr-005-jetpack-compose-only)** — Jetpack Compose Only
-- **[ADR-006](#adr-006-glass--translucency-effects-restricted-to-overlays)** — Glass & Translucency Effects Restricted to Overlays
-- **[ADR-007](#adr-007-pure-kotlin-domain-layer)** — Pure Kotlin Domain Layer (Zero Android Framework Imports)
-- **[ADR-008](#adr-008-multi-module-clean-architecture)** — Multi-Module Clean Architecture
-- **[ADR-009](#adr-009-lossless-flac-streaming-playback)** — Lossless FLAC Streaming Playback
-- **[ADR-010](#adr-010-120fps-gesture-kinematics--player-sheet-layer-architecture)** — 120fps Gesture Kinematics & Player Sheet Layer Architecture
-- **[ADR-011](#adr-011-spotify-sync-architecture)** — Spotify Sync Architecture
-- **[ADR-012](#adr-012-room-persistence-extracted-into-database-module)** — Room Persistence Extracted into `:database` Module
-- **[ADR-013](#adr-013-dual-player-crossfade-engine)** — Dual-Player Crossfade Engine
-- **[ADR-014](#adr-014-playback-monolith-decomposition--subsystem-coordinator-architecture)** — Playback Monolith Decomposition & Subsystem Coordinator Architecture
+- **[ADR-001](#adr-001-material-3-expressive-ui-foundation)** â€” Material 3 Expressive as the UI Foundation
+- **[ADR-002](#adr-002-hct-hue-chroma-tone-color-engine)** â€” HCT (Hue-Chroma-Tone) Color Engine for Dynamic Theming
+- **[ADR-003](#adr-003-unidirectional-data-flow-udf--stateflow)** â€” Unidirectional Data Flow (UDF) & StateFlow
+- **[ADR-004](#adr-004-androidx-media3-as-exclusive-playback-engine)** â€” AndroidX Media3 as Exclusive Playback Engine
+- **[ADR-005](#adr-005-jetpack-compose-only)** â€” Jetpack Compose Only
+- **[ADR-006](#adr-006-glass--translucency-effects-restricted-to-overlays)** â€” Glass & Translucency Effects Restricted to Overlays
+- **[ADR-007](#adr-007-pure-kotlin-domain-layer)** â€” Pure Kotlin Domain Layer (Zero Android Framework Imports)
+- **[ADR-008](#adr-008-multi-module-clean-architecture)** â€” Multi-Module Clean Architecture
+- **[ADR-009](#adr-009-lossless-flac-streaming-playback)** â€” Lossless FLAC Streaming Playback
+- **[ADR-010](#adr-010-120fps-gesture-kinematics--player-sheet-layer-architecture)** â€” 120fps Gesture Kinematics & Player Sheet Layer Architecture
+- **[ADR-011](#adr-011-spotify-sync-architecture)** â€” Spotify Sync Architecture
+- **[ADR-012](#adr-012-room-persistence-extracted-into-database-module)** â€” Room Persistence Extracted into `:database` Module
+- **[ADR-013](#adr-013-dual-player-crossfade-engine)** â€” Dual-Player Crossfade Engine
+- **[ADR-014](#adr-014-playback-monolith-decomposition--subsystem-coordinator-architecture)** â€” Playback Monolith Decomposition & Subsystem Coordinator Architecture
 
 ---
 
@@ -28,10 +28,10 @@ Each record captures the context, decision, rationale, and consequences of a key
 
 - **Status:** Accepted
 - **Context:** Music players require distinct visual identity, high contrast legibility, and rich motion while maintaining standard Android accessibility.
-- **Decision:** Adopt Material 3 Expressive principles as the foundation for Yuma Design System (YDS 2.2). Customize shapes (squircled corners, custom radii), elevation, and expressive motion curves.
+- **Decision:** Adopt Material 3 Expressive principles as the foundation for YuPipe Design System (YDS 2.2). Customize shapes (squircled corners, custom radii), elevation, and expressive motion curves.
 - **Consequences:**
   - *Positive:* Unique music-centric aesthetic, smooth spring animations, unified design tokens.
-  - *Negative:* Most UI components should be built through Yuma UI Kit wrappers rather than consuming raw Material 3 components directly.
+  - *Negative:* Most UI components should be built through YuPipe UI Kit wrappers rather than consuming raw Material 3 components directly.
 
 ---
 
@@ -72,7 +72,7 @@ Each record captures the context, decision, rationale, and consequences of a key
 
 - **Status:** Accepted
 - **Context:** XML layout inflation adds view hierarchy overhead and complex state synchronization code.
-- **Decision:** YumaPlayer UI is declarative Jetpack Compose. XML-based UI layouts are not used for new development.
+- **Decision:** YuPipe UI is declarative Jetpack Compose. XML-based UI layouts are not used for new development.
 - **Consequences:**
   - *Positive:* Concise layout code, reactive UI state binding, shared YDS design token system.
   - *Negative:* `AndroidView` interop is strictly restricted to specialized surface engines (e.g., video canvas playback).
@@ -105,7 +105,7 @@ Each record captures the context, decision, rationale, and consequences of a key
 
 - **Status:** Accepted
 - **Context:** A monolithic application module leads to slow build times, tight coupling, and uncontrolled dependencies.
-- **Decision:** Split YumaPlayer into isolated Gradle modules (SSoT: `settings.gradle.kts` and `MODULES.md` — currently 22 modules: `:app`, `:designsystem`, `:database`, `:core`, `:core:innertube`, `:core:audio-dsp`, `:lyrics:*` ×6, `:canvas`, `:spotifycore`, `:shazamkit`, `:lastfm`, `:flaccore`, `:addons`, `:moriextractor`, `:morideobfuscator`, `:morideobfuscator-quickjs`, `:cipher-api`) with inward dependency rules toward domain core.
+- **Decision:** Split YuPipe into isolated Gradle modules (SSoT: `settings.gradle.kts` and `MODULES.md` â€” currently 22 modules: `:app`, `:designsystem`, `:database`, `:core`, `:core:innertube`, `:core:audio-dsp`, `:lyrics:*` Ã—6, `:canvas`, `:spotifycore`, `:shazamkit`, `:lastfm`, `:flaccore`, `:addons`, `:moriextractor`, `:morideobfuscator`, `:morideobfuscator-quickjs`, `:cipher-api`) with inward dependency rules toward domain core.
 - **Consequences:**
   - *Positive:* Parallel Gradle builds, strict feature isolation, modular provider system.
   - *Negative:* Requires managing build logic across multiple module definitions.
@@ -148,7 +148,7 @@ Each record captures the context, decision, rationale, and consequences of a key
 ## ADR-011: Spotify Sync Architecture
 
 - **Status:** Accepted
-- **Context:** Liking, unliking, or adding songs to library in YumaPlayer can optionally mirror into the user's Spotify account when tracks originate from or link to Spotify. Synchronous requests, blocking WorkManager overhead, repeated single-item network calls (N+1 queries), and unguarded sync calls can degrade UI responsiveness or trigger rate limits.
+- **Context:** Liking, unliking, or adding songs to library in YuPipe can optionally mirror into the user's Spotify account when tracks originate from or link to Spotify. Synchronous requests, blocking WorkManager overhead, repeated single-item network calls (N+1 queries), and unguarded sync calls can degrade UI responsiveness or trigger rate limits.
 - **Decision:**
   1. **Fire-and-Forget IO Scope:** Use an asynchronous, non-blocking coroutine scope `CoroutineScope(SupervisorJob() + Dispatchers.IO)` in `SpotifySync`. Network sync runs completely decoupled from local database writes, never blocking Room transactions, UI threads, or requiring heavy WorkManager jobs.
   2. **Thread-Safe Session Renewal with Double-Checked Locking:** Token management in `SpotifySync.refreshToken` executes inside `tokenMutex.withLock` with a double-check pattern. Before initiating network token requests, the method re-verifies whether another concurrent coroutine has already refreshed `SpotifyAccessTokenKey` and `SpotifyAccessTokenExpiresAtKey`.
@@ -165,10 +165,10 @@ Each record captures the context, decision, rationale, and consequences of a key
 
 - **Status:** Accepted
 - **Context:** The Room persistence layer (`MusicDatabase`, entity files under `db/entities/`, universal migration machinery) lived inside `:app` next to UI and playback code, coupling the user library to the composition root's build and lifecycle.
-- **Decision:** Extract persistence into a dedicated `:database` Android library module (`namespace moe.rukamori.archivetune.database`, KSP schema snapshots under `database/schemas/`; current `CURRENT_VERSION = 39` in `MusicDatabase.kt`). `:app` consumes it as a library dependency; entities and migrations evolve behind the module boundary.
+- **Decision:** Extract persistence into a dedicated `:database` Android library module (`namespace com.neui.yupipe.database`, KSP schema snapshots under `database/schemas/`; current `CURRENT_VERSION = 39` in `MusicDatabase.kt`). `:app` consumes it as a library dependency; entities and migrations evolve behind the module boundary.
 - **Consequences:**
   - *Positive:* Library storage builds and versions independently of UI/playback; schema snapshots are pinned per Room version via KSP.
-  - *Negative:* `fallbackToDestructiveMigration` and `UniversalMigration` reconciliation now span a module boundary, so schema mistakes surface as cross-module migration failures (see `LEGACY_WARNING.md` §B2).
+  - *Negative:* `fallbackToDestructiveMigration` and `UniversalMigration` reconciliation now span a module boundary, so schema mistakes surface as cross-module migration failures (see `LEGACY_WARNING.md` Â§B2).
 
 ---
 
@@ -203,7 +203,7 @@ Each record captures the context, decision, rationale, and consequences of a key
      - `FlacPlaybackResolver`: FLAC/lossless stream resolution and format persistence.
      - `YtPlaybackResolver`: YouTube Music player response resolution, retries, and error mapping.
      - `PlaybackFormatPersist`: Audio format entity construction, normalization, and cache storage.
-     - `ArchiveTuneExtractorSpec`: Standalone stream extraction pipeline.
+     - `YuPipeExtractorSpec`: Standalone stream extraction pipeline.
      - `PlaybackSpecSupport`: Pure token extraction, URL formatting, and network error classification.
   3. **Lifecycle-Isolated Integrations:**
      - Discord RPC moved into `playback/discord/` (`DiscordHoldController`, `DiscordPresenceApplier`, `DiscordSyncOrchestrator`).

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "re.muwmix.yuma.audiodsp"
+    namespace = "com.neui.yupipe.audiodsp"
     compileSdk = 37
 
     defaultConfig {

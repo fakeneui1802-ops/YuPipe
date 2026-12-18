@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "re.muwmix.yuma.designsystem"
+    namespace = "com.neui.yupipe.designsystem"
     compileSdk = 37
 
     defaultConfig {

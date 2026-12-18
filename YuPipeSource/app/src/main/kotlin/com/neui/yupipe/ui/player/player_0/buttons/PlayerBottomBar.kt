@@ -1,0 +1,174 @@
+/*
+ * YuPipe (2026) | Original work by MuwMix / GPL-3.0 License
+ */
+
+package com.neui.yupipe.ui.player.player_0.buttons
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.neui.yupipe.R
+import com.neui.yupipe.constants.AutoPlayVideoModeKey
+import com.neui.yupipe.constants.YouTubeVideoEnabledKey
+import com.neui.yupipe.playback.video.YouTubeVideoModeState
+import com.neui.yupipe.ui.player.player_0.LocalCanvasPlaybackController
+import com.neui.yupipe.ui.player.video.LocalResolvedTrackVideo
+import com.neui.yupipe.ui.state.PlayerUiState
+import com.neui.yupipe.ui.theme.yupipeClickable
+import com.neui.yupipe.utils.rememberPreference
+
+private val ButtonClickAreaSize = 48.dp
+private val BottomBarIconSize = 28.dp
+private val ChipShape = RoundedCornerShape(50)
+
+@Composable
+fun PlayerBottomBar(
+    state: PlayerUiState,
+    onAction: (PlayerAction) -> Unit,
+    onOpenQueue: () -> Unit = {},
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colorScheme: ColorScheme = MaterialTheme.colorScheme
+) {
+    val inactiveButtonColor = Color.White.copy(alpha = 0.75f)
+    val activeColor = Color.White
+
+    val isLyricsActive = state.isLyricsVisible
+    val lyricsColor = if (isLyricsActive) activeColor else inactiveButtonColor
+    val queueColor = inactiveButtonColor
+
+    val (youtubeVideoEnabled) = rememberPreference(YouTubeVideoEnabledKey, defaultValue = true)
+    val (autoPlayVideoMode, onAutoPlayVideoModeChange) = rememberPreference(
+        AutoPlayVideoModeKey,
+        defaultValue = false,
+    )
+    val resolvedVideo = LocalResolvedTrackVideo.current
+    val isCanvasReady = LocalCanvasPlaybackController.current?.isVideoReady == true
+
+    val modeLabelRes = when {
+        youtubeVideoEnabled && autoPlayVideoMode && resolvedVideo?.hasCandidate == true -> R.string.video_mode
+        isCanvasReady -> R.string.player_mode_canvas
+        else -> R.string.player_mode_cover
+    }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        AiryIconButton(
+            iconRes = R.drawable.lyrics,
+            tint = lyricsColor,
+            size = BottomBarIconSize,
+            enabled = enabled
+        ) {
+            onAction(PlayerAction.Lyrics)
+        }
+        if (youtubeVideoEnabled || isCanvasReady) {
+            PlayerModeChip(
+                label = stringResource(modeLabelRes),
+                isVideoModeOn = youtubeVideoEnabled && autoPlayVideoMode,
+                enabled = enabled && youtubeVideoEnabled,
+                onClick = {
+                    onAutoPlayVideoModeChange(!autoPlayVideoMode)
+                    YouTubeVideoModeState.clearTrackOverride(state.trackUrl)
+                },
+            )
+        }
+        AiryIconButton(
+            iconRes = R.drawable.queue_music,
+            tint = queueColor,
+            size = BottomBarIconSize,
+            enabled = enabled
+        ) {
+            onOpenQueue()
+        }
+    }
+}
+
+@Composable
+private fun PlayerModeChip(
+    label: String,
+    isVideoModeOn: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val surfaceColor = if (isVideoModeOn) {
+        Color.White.copy(alpha = 0.14f)
+    } else {
+        Color.Black.copy(alpha = 0.24f)
+    }
+
+    Box(
+        modifier = Modifier
+            .height(32.dp)
+            .yupipeClickable(enabled = enabled, pressedScale = 0.94f, onClick = onClick)
+            .clip(ChipShape)
+            .background(surfaceColor)
+            .border(1.dp, Color.White.copy(alpha = 0.14f), ChipShape)
+            .padding(horizontal = 14.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        AnimatedContent(
+            targetState = label,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            label = "PlayerModeChipLabel",
+        ) { text ->
+            Text(
+                text = text,
+                color = Color.White.copy(alpha = if (isVideoModeOn) 0.95f else 0.78f),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AiryIconButton(
+    iconRes: Int,
+    tint: Color,
+    size: androidx.compose.ui.unit.Dp,
+    isActive: Boolean = false,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .size(ButtonClickAreaSize)
+            .yupipeClickable(enabled = enabled, pressedScale = 0.85f, onClick = onClick)
+            .clip(CircleShape),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            painter = painterResource(id = iconRes),
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(size)
+        )
+    }
+}

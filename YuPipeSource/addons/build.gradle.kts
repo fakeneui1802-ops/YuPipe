@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "re.muwmix.yuma.addons"
+    namespace = "com.neui.yupipe.addons"
     compileSdk = 37
 
     defaultConfig {

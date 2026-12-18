@@ -1,6 +1,6 @@
-# YumaPlayer Development Guide
+﻿# YuPipe Development Guide
 
-This document provides standardized workflows for implementing common features, layers, and modules in YumaPlayer.
+This document provides standardized workflows for implementing common features, layers, and modules in YuPipe.
 
 ---
 
@@ -41,7 +41,7 @@ All lyrics provider implementations reside under the `:lyrics:*` submodule names
 ## 2. How to Add a New UI Screen / Feature Flow
 
 1. **Create Feature Package:**
-   Place new features inside `:app` under the corresponding domain package (e.g. `app/src/main/kotlin/moe/rukamori/archivetune/<feature>/`) with screens under `ui/screens/`. (`:feature:<name>` modules are reserved for a future split, not real — see `MODULES.md` §6.)
+   Place new features inside `:app` under the corresponding domain package (e.g. `app/src/main/kotlin/com.neui.yupipe/<feature>/`) with screens under `ui/screens/`. (`:feature:<name>` modules are reserved for a future split, not real â€” see `MODULES.md` Â§6.)
 2. **Define UI State (`UiState`):**
    ```kotlin
    sealed interface MyFeatureUiState {
@@ -113,7 +113,7 @@ All lyrics provider implementations reside under the `:lyrics:*` submodule names
 
 1. **Locate Domain Package:** Place the Use Case in the owning `:app` domain package (e.g. `search/`, `library/`, `artist/`) alongside its repository interfaces.
 2. **Implement Single Action Class:**
-   Use Cases represent a single unit of business logic. Do not handle Thread/Dispatcher context switching inside Use Cases — Repository implementations are responsible for executing I/O operations on `Dispatchers.IO`.
+   Use Cases represent a single unit of business logic. Do not handle Thread/Dispatcher context switching inside Use Cases â€” Repository implementations are responsible for executing I/O operations on `Dispatchers.IO`.
    ```kotlin
    class ToggleFavoriteUseCase(
        private val songRepository: SongRepository

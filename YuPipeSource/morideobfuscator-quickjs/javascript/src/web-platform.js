@@ -513,7 +513,7 @@ function installWebPlatform() {
   globalThis.window = globalThis;
   try {
     if (!("navigator" in globalThis)) {
-      globalThis.navigator = { userAgent: "ArchiveTune/Android" };
+      globalThis.navigator = { userAgent: "YuPipe/Android" };
     }
   } catch (_) {}
   try {

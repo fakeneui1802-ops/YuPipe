@@ -1,0 +1,50 @@
+/*
+ * YuPipe (2026) | Modified work by MuwMix
+ * YuPipe (2026) | Original work by © Rukamori
+ * GPL-3.0 License | Contributors: see git history
+ */
+
+package com.neui.yupipe.deeplink
+
+import androidx.media3.common.MediaItem
+import com.neui.yupipe.extensions.toMediaItem
+import com.neui.yupipe.innertube.models.WatchEndpoint
+import com.neui.yupipe.repository.DeepLinkMediaRepository
+import javax.inject.Inject
+
+class ResolveAlbumBrowseIdUseCase @Inject constructor(
+    private val repository: DeepLinkMediaRepository,
+) {
+    suspend operator fun invoke(playlistId: String): Result<String?> =
+        repository.getAlbumSongs(playlistId).map { songs ->
+            songs.firstOrNull()?.album?.id
+        }
+}
+
+class ResolveQueueMediaItemUseCase @Inject constructor(
+    private val repository: DeepLinkMediaRepository,
+) {
+    suspend operator fun invoke(videoId: String, playlistId: String?): Result<MediaItem> =
+        repository.getQueue(videoId, playlistId).map { queued ->
+            queued.firstOrNull { it.id == videoId }?.toMediaItem()
+                ?: queued.firstOrNull()?.toMediaItem()
+                ?: MediaItem.Builder()
+                    .setMediaId(videoId)
+                    .setUri(videoId)
+                    .setCustomCacheKey(videoId)
+                    .build()
+        }
+}
+
+class ResolveWatchPlaylistEndpointUseCase @Inject constructor(
+    private val repository: DeepLinkMediaRepository,
+) {
+    suspend operator fun invoke(playlistId: String, shuffle: Boolean): Result<WatchEndpoint?> =
+        repository.getPlaylist(playlistId).map { playlistPage ->
+            if (shuffle) {
+                playlistPage.playlist.shuffleEndpoint ?: playlistPage.playlist.playEndpoint
+            } else {
+                playlistPage.playlist.playEndpoint ?: playlistPage.playlist.shuffleEndpoint
+            }
+        }
+}

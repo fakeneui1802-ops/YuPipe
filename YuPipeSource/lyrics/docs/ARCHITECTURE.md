@@ -1,4 +1,4 @@
-# Architecture
+﻿# Architecture
 
 This document describes the internal architecture of the lyrics providers and how they fit together.
 
@@ -8,15 +8,15 @@ Each provider is an independent Gradle submodule with the same skeleton:
 
 ```
 <name>/
-├── build.gradle.kts          # Gradle config (Ktor, kotlinx-serialization)
-└── src/
-    ├── main/kotlin/moe/rukamori/archivetune/<name>/
-    │   ├── <Provider>.kt      # Main singleton object
-    │   └── models/            # Response data classes
-    └── test/                  # Unit tests
+â”œâ”€â”€ build.gradle.kts          # Gradle config (Ktor, kotlinx-serialization)
+â””â”€â”€ src/
+    â”œâ”€â”€ main/kotlin/com.neui.yupipe/<name>/
+    â”‚   â”œâ”€â”€ <Provider>.kt      # Main singleton object
+    â”‚   â””â”€â”€ models/            # Response data classes
+    â””â”€â”€ test/                  # Unit tests
 ```
 
-No module depends on another — they are completely decoupled. All cross-module wiring happens in the Android app layer (`LyricsHelper`).
+No module depends on another â€” they are completely decoupled. All cross-module wiring happens in the Android app layer (`LyricsHelper`).
 
 ## The Provider Object
 
@@ -27,10 +27,10 @@ object ProviderName {
     // 1. HTTP client (lazy or val)
     private val client = HttpClient { ... }
 
-    // 2. Public API — always returns Result<String>
+    // 2. Public API â€” always returns Result<String>
     suspend fun getLyrics(title: String, artist: String, duration: Int): Result<String>
 
-    // 3. Optional — batch fetch with callback
+    // 3. Optional â€” batch fetch with callback
     suspend fun getAllLyrics(title: String, artist: String, duration: Int, callback: (String) -> Unit)
 }
 ```
@@ -72,7 +72,7 @@ private val client by lazy {
 }
 ```
 
-Deferred initialization — the client is created on first use. Useful when the constructor has side effects or you want config defaults.
+Deferred initialization â€” the client is created on first use. Useful when the constructor has side effects or you want config defaults.
 
 ### Common configuration
 
@@ -130,13 +130,13 @@ Most providers return lyrics in LRC format:
 [00:25.00] Third line of lyrics
 ```
 
-Some return TTML (XML-based, word-by-word timing) — see the `betterlyrics` module for TTML parsing.
+Some return TTML (XML-based, word-by-word timing) â€” see the `betterlyrics` module for TTML parsing.
 
 ## Error Handling
 
 Errors bubble up through `Result.failure()`:
 
-- Network errors (timeout, DNS failure) → Ktor throws, caught by `runCatching`
-- API errors (404, 403) → checked via `expectSuccess = true` or manual status checks
-- Parsing errors (malformed JSON) → kotlinx.serialization throws, caught by `runCatching`
-- Business errors (no matching lyrics) → explicit `IllegalStateException("Lyrics not found")`
+- Network errors (timeout, DNS failure) â†’ Ktor throws, caught by `runCatching`
+- API errors (404, 403) â†’ checked via `expectSuccess = true` or manual status checks
+- Parsing errors (malformed JSON) â†’ kotlinx.serialization throws, caught by `runCatching`
+- Business errors (no matching lyrics) â†’ explicit `IllegalStateException("Lyrics not found")`

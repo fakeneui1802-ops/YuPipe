@@ -1,26 +1,26 @@
-<div align="center">
+﻿<div align="center">
 
-  <h1>YumaPlayer Core</h1>
+  <h1>YuPipe Core</h1>
 
   <p align="center">
     <strong>InnerTube API client for YouTube Music.</strong>
     <br />
-    <em>The core library powering <a href="https://github.com/MuwMx/YumaPlayer">YumaPlayer</a> — a high-performance, privacy-focused YouTube Music client for Android. Forked from <a href="https://github.com/rukamori/ArchiveTune">ArchiveTune</a>.</em>
+    <em>The core library powering <a href="https://github.com/MuwMx/YuPipe">YuPipe</a> â€” a high-performance, privacy-focused YouTube Music client for Android. Forked from <a href="https://github.com/rukamori/YuPipe">YuPipe</a>.</em>
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/github/v/release/MuwMx/YumaPlayer?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Latest Version" />
-    <img src="https://img.shields.io/github/license/MuwMx/YumaPlayer?style=for-the-badge&color=6366f1&labelColor=1e1e2e" alt="License" />
+    <img src="https://img.shields.io/github/v/release/MuwMx/YuPipe?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Latest Version" />
+    <img src="https://img.shields.io/github/license/MuwMx/YuPipe?style=for-the-badge&color=6366f1&labelColor=1e1e2e" alt="License" />
     <img src="https://img.shields.io/badge/Language-Kotlin-7f52ff?style=for-the-badge&logo=kotlin&color=6366f1&labelColor=1e1e2e" alt="Kotlin" />
     <img src="https://img.shields.io/badge/Runtime-JVM-6366f1?style=for-the-badge&logo=openjdk&labelColor=1e1e2e" alt="JVM" />
-    <img src="https://img.shields.io/github/stars/MuwMx/YumaPlayer?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Stars" />
+    <img src="https://img.shields.io/github/stars/MuwMx/YuPipe?style=for-the-badge&color=6366f1&labelColor=1e1e2e&logo=github" alt="Stars" />
   </p>
 
-  <a href="https://star-history.com/#MuwMx/YumaPlayer&Date">
+  <a href="https://star-history.com/#MuwMx/YuPipe&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MuwMx/YumaPlayer&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MuwMx/YumaPlayer&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MuwMx/YumaPlayer&type=Date" width="600" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MuwMx/YuPipe&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MuwMx/YuPipe&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MuwMx/YuPipe&type=Date" width="600" />
     </picture>
   </a>
 
@@ -28,25 +28,25 @@
 
 ## Overview
 
-This is the standalone InnerTube API core originally extracted from [ArchiveTune](https://github.com/rukamori/ArchiveTune), now maintained as part of [YumaPlayer](https://github.com/MuwMx/YumaPlayer). It provides a complete Ktor-based HTTP client for interacting with YouTube Music's InnerTube API, including request signing, response parsing, proxy rotation, and playback authentication.
+This is the standalone InnerTube API core originally extracted from [YuPipe](https://github.com/rukamori/YuPipe), now maintained as part of [YuPipe](https://github.com/MuwMx/YuPipe). It provides a complete Ktor-based HTTP client for interacting with YouTube Music's InnerTube API, including request signing, response parsing, proxy rotation, and playback authentication.
 
 ## Features
 
-- **Full API Coverage** — search, browse, library, playlist management, playback, and account interactions
-- **Ktor Client** — built on Ktor with OkHttp engine, content negotiation, brotli encoding, and DNS-over-HTTPS
-- **Response Parsing** — complete set of Kotlinx Serialization models for InnerTube responses
-- **Page Parsers** — domain-level parsers that transform raw JSON into typed page objects
-- **Proxy Rotation** — built-in rotating proxy selector with cooldown tracking for failed proxies
-- **Playback Auth** — PO token management for authenticated playback
-- **NewPipe Integration** — optional cipher deobfuscation and stream URL extraction via NewPipe Extractor
+- **Full API Coverage** â€” search, browse, library, playlist management, playback, and account interactions
+- **Ktor Client** â€” built on Ktor with OkHttp engine, content negotiation, brotli encoding, and DNS-over-HTTPS
+- **Response Parsing** â€” complete set of Kotlinx Serialization models for InnerTube responses
+- **Page Parsers** â€” domain-level parsers that transform raw JSON into typed page objects
+- **Proxy Rotation** â€” built-in rotating proxy selector with cooldown tracking for failed proxies
+- **Playback Auth** â€” PO token management for authenticated playback
+- **NewPipe Integration** â€” optional cipher deobfuscation and stream URL extraction via NewPipe Extractor
 
 ## Architecture
 
-The diagram below shows how this library fits into the YumaPlayer app (originally ArchiveTune) and how data flows through the layers.
+The diagram below shows how this library fits into the YuPipe app (originally YuPipe) and how data flows through the layers.
 
 ```mermaid
 flowchart TB
-    subgraph Android["YumaPlayer App (Android)"]
+    subgraph Android["YuPipe App (Android)"]
         UI["Jetpack Compose UI<br/>Screens & Components"]
         VM["ViewModels<br/>State holders"]
         SVC["Services<br/>MusicService, Player"]
@@ -105,7 +105,7 @@ flowchart TB
 ```
 
 **Data flow:**
-1. User interacts with YumaPlayer's Compose UI
+1. User interacts with YuPipe's Compose UI
 2. ViewModels & Services call `YouTube.*` methods
 3. `YouTube` fan-outs to domain clients (`Search/Browse/Player/Playlist`) sharing one `InnerTube` transport via `AuthSessionStore`
 4. `InnerTube` builds signed requests, sends them via Ktor to YouTube Music's InnerTube API
@@ -116,33 +116,33 @@ flowchart TB
 ## Package Structure
 
 ```
-core/innertube/src/main/kotlin/moe/rukamori/archivetune/innertube/
-├── YouTube.kt                — High-level facade (main entry point)
-├── AuthSessionStore.kt       — Centralized auth state, tokens & proxy configuration
-├── SearchClient.kt           — Search suggestions and query execution
-├── BrowseClient.kt           — Catalogs, artist/album details, and browse continuations
-├── PlayerClient.kt           — Playback resolution, streaming tokens, and queue tracking
-├── PlaylistClient.kt         — Mutations, playlist creation, and batch track operations
-├── InnertubeJson.kt          — Pure JSON parsers and response tree extractors
-├── InnerTube.kt              — Low-level Ktor HTTP client
-├── MusicBackend.kt           — InnerTube client interface contract
-├── PlaybackAuthState.kt      — Authentication state model
-├── SearchFilter.kt           — Search query filters
-├── LibraryFilter.kt          — Library sorting & filter helpers
-├── models/                   — DTOs & response deserialization targets
-├── pages/                    — Response-to-domain page mappers
-├── proxy/                    — Rotating proxy selectors and fetchers
-└── utils/                    — Shared module utilities
+core/innertube/src/main/kotlin/com.neui.yupipe/innertube/
+â”œâ”€â”€ YouTube.kt                â€” High-level facade (main entry point)
+â”œâ”€â”€ AuthSessionStore.kt       â€” Centralized auth state, tokens & proxy configuration
+â”œâ”€â”€ SearchClient.kt           â€” Search suggestions and query execution
+â”œâ”€â”€ BrowseClient.kt           â€” Catalogs, artist/album details, and browse continuations
+â”œâ”€â”€ PlayerClient.kt           â€” Playback resolution, streaming tokens, and queue tracking
+â”œâ”€â”€ PlaylistClient.kt         â€” Mutations, playlist creation, and batch track operations
+â”œâ”€â”€ InnertubeJson.kt          â€” Pure JSON parsers and response tree extractors
+â”œâ”€â”€ InnerTube.kt              â€” Low-level Ktor HTTP client
+â”œâ”€â”€ MusicBackend.kt           â€” InnerTube client interface contract
+â”œâ”€â”€ PlaybackAuthState.kt      â€” Authentication state model
+â”œâ”€â”€ SearchFilter.kt           â€” Search query filters
+â”œâ”€â”€ LibraryFilter.kt          â€” Library sorting & filter helpers
+â”œâ”€â”€ models/                   â€” DTOs & response deserialization targets
+â”œâ”€â”€ pages/                    â€” Response-to-domain page mappers
+â”œâ”€â”€ proxy/                    â€” Rotating proxy selectors and fetchers
+â””â”€â”€ utils/                    â€” Shared module utilities
 ```
 
 ## Dependencies
 
-- **Ktor Client** 3.5.1 — HTTP client core, OkHttp engine, content negotiation, brotli encoding, JSON serialization
-- **OkHttp** 5.4.0 — DNS-over-HTTPS support
-- **Kotlinx Serialization** — JSON deserialization
-- **NewPipe Extractor** 0.26.3 — stream URL extraction, cipher deobfuscation, Bandcamp/SoundCloud search
-- **re2j** 1.8 — Google RE2 regular expressions
-- **Rhino** 1.9.1 — JavaScript engine (cipher operations)
+- **Ktor Client** 3.5.1 â€” HTTP client core, OkHttp engine, content negotiation, brotli encoding, JSON serialization
+- **OkHttp** 5.4.0 â€” DNS-over-HTTPS support
+- **Kotlinx Serialization** â€” JSON deserialization
+- **NewPipe Extractor** 0.26.3 â€” stream URL extraction, cipher deobfuscation, Bandcamp/SoundCloud search
+- **re2j** 1.8 â€” Google RE2 regular expressions
+- **Rhino** 1.9.1 â€” JavaScript engine (cipher operations)
 
 ## Usage
 

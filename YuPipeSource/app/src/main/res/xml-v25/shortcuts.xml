@@ -6,8 +6,8 @@
         android:shortcutId="search"
         android:shortcutShortLabel="@string/search">
         <intent
-            android:action="re.muwmix.YuPipe.action.SEARCH"
-            android:targetClass="re.muwmix.yuma.MainActivity"
+            android:action="com.neui.yupipe.action.SEARCH"
+            android:targetClass="com.neui.yupipe.MainActivity"
             android:targetPackage="com.neui.yupipe" />
     </shortcut>
     <shortcut
@@ -16,8 +16,8 @@
         android:shortcutId="library"
         android:shortcutShortLabel="@string/filter_library">
         <intent
-            android:action="re.muwmix.YuPipe.action.LIBRARY"
-            android:targetClass="re.muwmix.yuma.MainActivity"
+            android:action="com.neui.yupipe.action.LIBRARY"
+            android:targetClass="com.neui.yupipe.MainActivity"
             android:targetPackage="com.neui.yupipe" />
     </shortcut>
     <shortcut
@@ -26,8 +26,8 @@
         android:shortcutId="music_recognition"
         android:shortcutShortLabel="@string/music_recognition">
         <intent
-            android:action="re.muwmix.YuPipe.action.MUSIC_RECOGNITION"
-            android:targetClass="re.muwmix.yuma.MainActivity"
+            android:action="com.neui.yupipe.action.MUSIC_RECOGNITION"
+            android:targetClass="com.neui.yupipe.MainActivity"
             android:targetPackage="com.neui.yupipe" />
     </shortcut>
 </shortcuts>

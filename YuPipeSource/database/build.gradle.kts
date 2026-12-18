@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "re.muwmix.yuma.database"
+    namespace = "com.neui.yupipe.database"
     compileSdk = 37
 
     defaultConfig {

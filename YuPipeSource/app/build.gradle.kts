@@ -46,7 +46,7 @@ val hasReleaseSigningConfig =
 val isCanary = findProperty("canary")?.toString()?.toBoolean() == true
 
 android {
-    namespace = "re.muwmix.yuma"
+    namespace = "com.neui.yupipe"
     compileSdk = 37
 
     defaultConfig {

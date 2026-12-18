@@ -1,4 +1,4 @@
-# Yuma Design System (YDS)
+﻿# YuPipe Design System (YDS)
 
 **Version:** 2.2  
 **Status:** Stable Foundation  
@@ -7,9 +7,9 @@
 
 ## 1. Philosophy
 
-Yuma is a design system centered around music as the primary content. It establishes a strict set of constraints and rules to produce a lightweight, deep, and aesthetically cohesive interface.
+YuPipe is a design system centered around music as the primary content. It establishes a strict set of constraints and rules to produce a lightweight, deep, and aesthetically cohesive interface.
 
-The interface avoids generic, monolithic Material 3 templates with flat, continuous lists. Yuma's visual identity is built on segmented glass geometry, accented matte icon badges, breathable whitespace, and tactile micro-interactions.
+The interface avoids generic, monolithic Material 3 templates with flat, continuous lists. YuPipe's visual identity is built on segmented glass geometry, accented matte icon badges, breathable whitespace, and tactile micro-interactions.
 
 ---
 
@@ -28,7 +28,7 @@ The interface avoids generic, monolithic Material 3 templates with flat, continu
 1. **Hierarchy Through Scale:**
    * **Preference Rows:** Fixed minimum height of **72dp**.
    * **Primary Actions:** Recommended height of **56dp+**.
-   * **Standard Interactive Controls:** Minimum touch target of **48×48dp**.
+   * **Standard Interactive Controls:** Minimum touch target of **48Ã—48dp**.
    * **Icon Badges:** Container size of **32dp / 46dp**.
 2. **Segmented Glass Structure:** Settings rows and integration cards are composed as independent segmented glass buttons, grouped into functional blocks separated by `SegmentGap`.
 3. **Surface Hierarchy (Strict Separation of Surfaces):**
@@ -70,44 +70,44 @@ All dimensions, paddings, and radii must be referenced directly from design toke
 
 ### 5.1 Preference Group Anatomy
 
-Each row within a group is an **independent glass card** (`Modifier.yumaGlassCard`), rather than an item inside a single shared container.
+Each row within a group is an **independent glass card** (`Modifier.yupipeGlassCard`), rather than an item inside a single shared container.
 
 
-┌─────────────────────────────────────────────────────────┐  ◄── Top Corners: 22dp (SegmentOuter) | Top Alpha: 0.20f
-│  [Badge]  Title & Description                 [Control] │
-└─────────────────────────────────────────────────────────┘  ◄── Bottom Corners: 5dp (SegmentInner) | Bottom Alpha: 0.08f
-▲
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â—„â”€â”€ Top Corners: 22dp (SegmentOuter) | Top Alpha: 0.20f
+â”‚  [Badge]  Title & Description                 [Control] â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â—„â”€â”€ Bottom Corners: 5dp (SegmentInner) | Bottom Alpha: 0.08f
+â–²
 Gap: 1.5dp (SegmentGap, No Divider)
-▼
-┌─────────────────────────────────────────────────────────┐  ◄── All Corners: 5dp (SegmentInner) | Top Alpha: 0.08f
-│  [Badge]  Title & Description                 [Control] │
-└─────────────────────────────────────────────────────────┘  ◄── All Corners: 5dp (SegmentInner) | Bottom Alpha: 0.08f
-▲
+â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â—„â”€â”€ All Corners: 5dp (SegmentInner) | Top Alpha: 0.08f
+â”‚  [Badge]  Title & Description                 [Control] â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â—„â”€â”€ All Corners: 5dp (SegmentInner) | Bottom Alpha: 0.08f
+â–²
 Gap: 1.5dp (SegmentGap, No Divider)
-▼
-┌─────────────────────────────────────────────────────────┐  ◄── Top Corners: 5dp (SegmentInner) | Top Alpha: 0.08f
-│  [Badge]  Title & Description                 [Chevron] │
-└─────────────────────────────────────────────────────────┘  ◄── Bottom Corners: 22dp (SegmentOuter) | Bottom Alpha: 0.04f
+â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â—„â”€â”€ Top Corners: 5dp (SegmentInner) | Top Alpha: 0.08f
+â”‚  [Badge]  Title & Description                 [Chevron] â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â—„â”€â”€ Bottom Corners: 22dp (SegmentOuter) | Bottom Alpha: 0.04f
 
 
-* **Corner Radii by Position (`PreferenceGroupPosition` / `YumaSegmentPosition`):**
+* **Corner Radii by Position (`PreferenceGroupPosition` / `YuPipeSegmentPosition`):**
   * **`Single`:** 22dp on all four corners.
   * **`First`:** Top corners 22dp, bottom corners 5dp.
   * **`Middle`:** All corners 5dp.
   * **`Last`:** Top corners 5dp, bottom corners 22dp.
-* **Group Lighting (`YumaSegmentPosition` Gradient Alphas):**
+* **Group Lighting (`YuPipeSegmentPosition` Gradient Alphas):**
   * To prevent blinding double-bright divider lines at inter-item joints, borders dynamically adapt their top/bottom gradient alphas based on position within the group:
     * **`Single`:** `0.20f to 0.04f` (full top-to-bottom light falloff).
     * **`First`:** `0.20f to 0.08f` (bright ceiling highlight, soft joint transition).
     * **`Middle`:** `0.08f to 0.08f` (uniform soft outline without harsh joint flashes).
     * **`Last`:** `0.08f to 0.04f` (soft joint top, subtle bottom fade).
 * **Modifier Chaining Order:**
-  * For tactile whole-card compression, `.yumaClickable(...)` must precede `.yumaGlassCard(...)` in the modifier chain:
+  * For tactile whole-card compression, `.yupipeClickable(...)` must precede `.yupipeGlassCard(...)` in the modifier chain:
     ```kotlin
     Modifier
         .fillMaxWidth()
-        .yumaClickable(pressedScale = 0.96f, onClick = onClick)
-        .yumaGlassCard(
+        .yupipeClickable(pressedScale = 0.96f, onClick = onClick)
+        .yupipeGlassCard(
             shape = shape,
             backgroundColor = backgroundColor,
             borderColor = borderColor,
@@ -127,7 +127,7 @@ Gap: 1.5dp (SegmentGap, No Divider)
 ### 5.2 Provider Chip (Segmented Toggle)
 
 Interactive music provider toggle (YouTube Music / Spotify):
-* Implemented as a `yumaGlassCard` segmented card.
+* Implemented as a `yupipeGlassCard` segmented card.
 * Features a track with a sliding 36dp container (`primary`) that smoothly animates on provider change.
 * Active label renders in `onPrimary`, inactive in `onSurfaceVariant`.
 
@@ -149,7 +149,7 @@ Interactive music provider toggle (YouTube Music / Spotify):
 ### 5.4 Dropdowns & Selection Dialogs
 
 Dropdowns, context dialogs, and single-choice selectors follow **YDS 2.2 segmented glass patterns**:
-* Each selection option is an independent segmented glass card with position-aware lighting (`YumaSegmentPosition`).
+* Each selection option is an independent segmented glass card with position-aware lighting (`YuPipeSegmentPosition`).
 * Outer modal surface utilizes solid `surfaceContainerHigh` with 28dp corner radius and 0.5dp border (`SettingsDimensions.GlassBorderThickness`).
 * Total elimination of `HorizontalDivider` between options; separation is maintained by `SegmentGap = 1.5dp`.
 * Selected items feature a subtle `primary.copy(alpha = 0.16f)` container tint and a right-aligned checkmark icon.
@@ -159,7 +159,7 @@ Dropdowns, context dialogs, and single-choice selectors follow **YDS 2.2 segment
 ### 5.5 Multi-Selection Bottom Sheets
 
 - Multi-selection sheets follow the same YDS segmented selection pattern as single-choice dialogs.
-- Each option is a full-width, independently clickable segmented row using `Modifier.yumaClickable()` and `Modifier.yumaGlassCard()`.
+- Each option is a full-width, independently clickable segmented row using `Modifier.yupipeClickable()` and `Modifier.yupipeGlassCard()`.
 - Selection is indicated through a subtle accent-tinted surface and a trailing checkmark icon.
 - Do not use default square Material 3 `Checkbox` controls for segmented selection lists.
 - Use position-aware corner radii, lighting and `SegmentGap` between options.
@@ -195,7 +195,7 @@ Dropdowns, context dialogs, and single-choice selectors follow **YDS 2.2 segment
 
 ### 6.2 Navigation Transitions
 
-- **Centralized Helper:** Screen transition specifications and route matching are centralized in `NavigationTransitions` (`moe.rukamori.archivetune.ui.navigation`) to keep `NavigationHost` concise and declarative.
+- **Centralized Helper:** Screen transition specifications and route matching are centralized in `NavigationTransitions` (`com.neui.yupipe.ui.navigation`) to keep `NavigationHost` concise and declarative.
 - **Stacked Transitions:** Standard stacked navigation uses 350ms duration with `CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)` (no delays) without alpha fading across stacked layers:
   - **Stack Enter:** `slideInHorizontally { it / 3 }` (350ms, cubic bezier; no fade-in).
   - **Stack Exit:** `slideOutHorizontally { -it / 3 } + scaleOut(targetScale = 0.92f)` (both 350ms, cubic bezier; no fade-out).
@@ -214,7 +214,7 @@ Dropdowns, context dialogs, and single-choice selectors follow **YDS 2.2 segment
     - `BackdropMaxCornerRadius = 28.dp`: Maximum corner radius applied at full expansion (`RoundedCornerShape(28.dp * p)`).
     - `ScrimMaxAlpha = 0.5f`: Maximum scrim overlay alpha.
     - `MotionSpring`: Spring animation physics (`Spring.DampingRatioNoBouncy`, `Spring.StiffnessLow`, `visibilityThreshold = 0.0005f`).
-  - **Modifier (`Modifier.yumaSheetBackdropRecession`):**
+  - **Modifier (`Modifier.yupipeSheetBackdropRecession`):**
     - Attached to root navigation container (`NavigationHost`).
     - Scale: `scale = 1f - BackdropRecessionDelta * p`.
     - Corner clipping: `RoundedCornerShape(BackdropMaxCornerRadius * p)` with `clip = p > 0f`.
@@ -228,19 +228,19 @@ Dropdowns, context dialogs, and single-choice selectors follow **YDS 2.2 segment
 
 
 
-Design Tokens (SettingsDimensions, SettingsAnimations, YdsInsets, LocalYumaColors, SheetMotionTokens)
-↓
+Design Tokens (SettingsDimensions, SettingsAnimations, YdsInsets, LocalYuPipeColors, SheetMotionTokens)
+â†“
 Primitive Modifiers
-(Modifier.yumaGlassCard, Modifier.yumaClickable, Modifier.yumaSheetBackdropRecession, yumaSegmentPosition / yumaSegmentAlphas)
-↓
+(Modifier.yupipeGlassCard, Modifier.yupipeClickable, Modifier.yupipeSheetBackdropRecession, yupipeSegmentPosition / yupipeSegmentAlphas)
+â†“
 Composite Components
 (PreferenceGroup, PreferenceEntry, SwitchPreference, EditTextPreference, SliderPreference, NumberPickerPreference,
-YumaMorphingHeader, FloatingNavigationToolbar / FluidTabsContainer, GlassScaffold, ExpressivePullToRefreshBox,
+YuPipeMorphingHeader, FloatingNavigationToolbar / FluidTabsContainer, GlassScaffold, ExpressivePullToRefreshBox,
 LibraryFilterChipBar, shimmer placeholders)
-↓
+â†“
 Shared Foundations
-(YumaHaptics, YdsInsets safe-area helpers, ThemePreviews / TestThemeWrapper)
-↓
+(YuPipeHaptics, YdsInsets safe-area helpers, ThemePreviews / TestThemeWrapper)
+â†“
 Screens
 (SettingsScreen, AccountSettings, AppearanceSettings, HomeScreen, player_0 sheets, etc.)
 
@@ -249,9 +249,9 @@ Screens
 
 ## 8. Do / Don't
 
-### ✔ DO
-* Use `Modifier.yumaGlassCard()` with `glassBackground` fill, 0.5dp `glassBorder`, and position-aware lighting for all preference rows and selection options.
-* Precede `.yumaGlassCard(...)` with `.yumaClickable(...)` in modifier chains for tactile whole-card compression.
+### âœ” DO
+* Use `Modifier.yupipeGlassCard()` with `glassBackground` fill, 0.5dp `glassBorder`, and position-aware lighting for all preference rows and selection options.
+* Precede `.yupipeGlassCard(...)` with `.yupipeClickable(...)` in modifier chains for tactile whole-card compression.
 * Use the `SegmentGap` token (1.5dp) to separate grouped rows instead of `HorizontalDivider`.
 * Apply segmented corner radii (22dp outer, 5dp inner) to unify items within a group.
 * Use custom squircle/petal badge shapes for icons.
@@ -259,10 +259,10 @@ Screens
 * Use segmented selectable rows with trailing checkmarks for multi-selection.
 * Reuse shared YDS sheet components and design tokens.
 
-### ✘ DON'T
+### âœ˜ DON'T
 * Wrap an entire preference group into a single opaque container without individual segmented rows.
 * Apply heavy runtime blur shaders (`BackdropBlur`) to list items or preference rows (blur is strictly reserved for floating overlays).
-* Put `.yumaClickable(...)` after `.yumaGlassCard(...)` or inside inner layout containers, which causes disconnected content-only scaling.
+* Put `.yupipeClickable(...)` after `.yupipeGlassCard(...)` or inside inner layout containers, which causes disconnected content-only scaling.
 * Introduce arbitrary corner radii or paddings outside the defined YDS tokens.
 * Use generic circular solid chips from default Material 3.
 * Keep dependent settings visible as greyed-out rows when their parent feature is disabled.

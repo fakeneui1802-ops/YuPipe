@@ -1,10 +1,10 @@
 /*
- * YumaPlayer (2026) | Modified work by MuwMix
- * ArchiveTune (2026) | Original work by © Rukamori
+ * YuPipe (2026) | Modified work by MuwMix
+ * YuPipe (2026) | Original work by © Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
 
-import re.muwmix.yuma.betterlyrics.TTMLParser
+import com.neui.yupipe.betterlyrics.TTMLParser
 
 fun main(args: Array<String>) {
     val ttml =

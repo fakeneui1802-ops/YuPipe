@@ -825,7 +825,7 @@ async function decipherUrl(requestJson) {
   }
 }
 
-globalThis.ArchiveTuneYoutubei = Object.freeze({
+globalThis.YuPipeYoutubei = Object.freeze({
   version: RUNTIME_VERSION,
   prepare,
   resolvePrepared,

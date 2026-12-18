@@ -1,5 +1,5 @@
-/*
- * Copyright (C) 2026 MuwMix <https://github.com/MuwMx> (YumaPlayer)
+﻿/*
+ * Copyright (C) 2026 MuwMix <https://github.com/MuwMx> (YuPipe)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -9,14 +9,14 @@
 
 
 //
-// Created by muwmix on 11/10/26.
+// YuPipe audio filter
 //
 #include <jni.h>
 #include <cstdint>
 #include <cmath>
 #include <algorithm>
 
-namespace yuma::dsp {
+namespace yupipe::dsp {
 
     constexpr double kPi = 3.14159265358979323846;
     constexpr double kQ = 0.70710678;
@@ -76,12 +76,12 @@ namespace yuma::dsp {
         c[4] = ((shelf_a + 1.0) + (shelf_a - 1.0) * cos_w0 - blend) / a0;
     }
 
-} // namespace yuma::dsp
+} // namespace yupipe::dsp
 
 extern "C" {
 
 JNIEXPORT void JNICALL
-Java_re_muwmix_yuma_audiodsp_DjFilterAudioProcessor_processDirectBufferNative(
+Java_com_neui_yupipe_audiodsp_DjFilterAudioProcessor_processDirectBufferNative(
         JNIEnv* env,
         jobject /* clazz */,
         jobject input_buf,
@@ -109,9 +109,9 @@ Java_re_muwmix_yuma_audiodsp_DjFilterAudioProcessor_processDirectBufferNative(
     const bool shelving = std::abs(bass_db) >= 0.01;
     const bool apply_gain = std::abs(gain - 1.0) >= 1e-4;
 
-    if (filtering) yuma::dsp::ComputeLowPass(lp_coeff, cutoff_hz, sample_rate);
-    if (high_passing) yuma::dsp::ComputeHighPass(hp_coeff, high_pass_hz, sample_rate);
-    if (shelving) yuma::dsp::ComputeLowShelf(shelf_coeff, bass_db, sample_rate);
+    if (filtering) yupipe::dsp::ComputeLowPass(lp_coeff, cutoff_hz, sample_rate);
+    if (high_passing) yupipe::dsp::ComputeHighPass(hp_coeff, high_pass_hz, sample_rate);
+    if (shelving) yupipe::dsp::ComputeLowShelf(shelf_coeff, bass_db, sample_rate);
 
     // 2: C.ENCODING_PCM_16BIT, 4: C.ENCODING_PCM_FLOAT
     if (encoding == 2) {
@@ -122,9 +122,9 @@ Java_re_muwmix_yuma_audiodsp_DjFilterAudioProcessor_processDirectBufferNative(
             for (int ch = 0; ch < channels; ++ch) {
                 double sample = static_cast<double>(in_s16[f * channels + ch]) / 32768.0;
 
-                auto* lp = reinterpret_cast<yuma::dsp::BiquadState*>(&state_ptr[ch * 4]);
-                auto* hp = reinterpret_cast<yuma::dsp::BiquadState*>(&state_ptr[(channels + ch) * 4]);
-                auto* sh = reinterpret_cast<yuma::dsp::BiquadState*>(&state_ptr[(channels * 2 + ch) * 4]);
+                auto* lp = reinterpret_cast<yupipe::dsp::BiquadState*>(&state_ptr[ch * 4]);
+                auto* hp = reinterpret_cast<yupipe::dsp::BiquadState*>(&state_ptr[(channels + ch) * 4]);
+                auto* sh = reinterpret_cast<yupipe::dsp::BiquadState*>(&state_ptr[(channels * 2 + ch) * 4]);
 
                 if (filtering) sample = lp->Process(lp_coeff, sample);
                 if (high_passing) sample = hp->Process(hp_coeff, sample);
@@ -143,9 +143,9 @@ Java_re_muwmix_yuma_audiodsp_DjFilterAudioProcessor_processDirectBufferNative(
             for (int ch = 0; ch < channels; ++ch) {
                 double sample = static_cast<double>(in_f32[f * channels + ch]);
 
-                auto* lp = reinterpret_cast<yuma::dsp::BiquadState*>(&state_ptr[ch * 4]);
-                auto* hp = reinterpret_cast<yuma::dsp::BiquadState*>(&state_ptr[(channels + ch) * 4]);
-                auto* sh = reinterpret_cast<yuma::dsp::BiquadState*>(&state_ptr[(channels * 2 + ch) * 4]);
+                auto* lp = reinterpret_cast<yupipe::dsp::BiquadState*>(&state_ptr[ch * 4]);
+                auto* hp = reinterpret_cast<yupipe::dsp::BiquadState*>(&state_ptr[(channels + ch) * 4]);
+                auto* sh = reinterpret_cast<yupipe::dsp::BiquadState*>(&state_ptr[(channels * 2 + ch) * 4]);
 
                 if (filtering) sample = lp->Process(lp_coeff, sample);
                 if (high_passing) sample = hp->Process(hp_coeff, sample);
