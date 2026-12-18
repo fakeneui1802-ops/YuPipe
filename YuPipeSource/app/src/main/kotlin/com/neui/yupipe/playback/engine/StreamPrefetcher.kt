@@ -1,6 +1,6 @@
-/*
+﻿/*
  * YuPipe (2026) | Modified work by MuwMix
- * YuPipe (2026) | Original work by © Rukamori
+ * YuPipe (2026) | Original work by Â© Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
 package com.neui.yupipe.playback.engine
@@ -58,7 +58,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
 private const val TAG = "StreamPrefetcher"
-private const val EXTRACTOR_CACHE_FINGERPRINT_PREFIX = "archivetune_extractor:"
+private const val EXTRACTOR_CACHE_FINGERPRINT_PREFIX = "yupipe_extractor:"
 private const val EXTRACTOR_CACHE_TTL_MS = 5 * 60 * 1000L
 
 internal class PrefetchCacheSpec(
@@ -161,7 +161,7 @@ internal class StreamPrefetcher(
                 var downloadUrl: String? = null; var targetCacheKey = streamCacheKey(mediaId, effectiveSource); var downloadClient = dataSourceFactories.mediaOkHttpClient
                 val requestHeaders = mutableMapOf<String, String>()
 
-                if (streamClient == PlayerStreamClient.ARCHIVETUNE_EXTRACTOR) {
+                if (streamClient == PlayerStreamClient.yupipe_EXTRACTOR) {
                     val authState = YouTube.currentPlaybackAuthState()
                     val streamUrl = delegate.streamingExtractionManager.extractAudioUrl(mediaId.toYouTubeWatchUrl(), authState.resolveExtractorPoToken(), authState.resolveExtractorCookies(), authState.resolveExtractorGvsToken())
                     if (targetGeneration != prefetchTimelineGeneration.get() || !isActive) return@launch

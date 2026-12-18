@@ -1,6 +1,6 @@
-/*
+﻿/*
  * YuPipe (2026) | Modified work by MuwMix
- * YuPipe (2026) | Original work by © Rukamori
+ * YuPipe (2026) | Original work by Â© Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
 
@@ -28,8 +28,8 @@ import java.security.MessageDigest
 object LastFM {
     const val DEFAULT_API_ENDPOINT = "https://ws.audioscrobbler.com/2.0/"
     const val LIBREFM_API_ENDPOINT = "https://libre.fm/2.0/"
-    const val FALLBACK_COMPAT_API_KEY = "archivetune"
-    const val FALLBACK_COMPAT_SECRET = "archivetune"
+    const val FALLBACK_COMPAT_API_KEY = "yupipe"
+    const val FALLBACK_COMPAT_SECRET = "yupipe"
 
     data class RuntimeConfig(
         val endpoint: String,

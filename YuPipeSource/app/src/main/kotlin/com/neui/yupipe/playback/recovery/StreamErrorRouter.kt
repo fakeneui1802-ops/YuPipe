@@ -1,6 +1,6 @@
-/*
+﻿/*
  * YuPipe (2026) | Modified work by MuwMix
- * YuPipe (2026) | Original work by © Rukamori
+ * YuPipe (2026) | Original work by Â© Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
 
@@ -303,6 +303,6 @@ class StreamErrorRouter(
         const val UNMATCHED_RUN_GAP_NS = 10_000_000_000L
         const val MAX_CONSECUTIVE_ERR = 5
         const val LOGIN_RECOVERY_DEBOUNCE_MS = 10_000L
-        const val EXTRACTOR_CACHE_FINGERPRINT_PREFIX = "archivetune_extractor:"
+        const val EXTRACTOR_CACHE_FINGERPRINT_PREFIX = "yupipe_extractor:"
     }
 }

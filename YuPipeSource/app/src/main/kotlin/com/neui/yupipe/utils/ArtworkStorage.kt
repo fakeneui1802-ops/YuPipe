@@ -1,6 +1,6 @@
-/*
+﻿/*
  * YuPipe (2026) | Modified work by MuwMix
- * YuPipe (2026) | Original work by © Rukamori
+ * YuPipe (2026) | Original work by Â© Rukamori
  * GPL-3.0 License | Contributors: see git history
  */
 
@@ -23,7 +23,7 @@ data class SavedArtwork(
 )
 
 object ArtworkStorage {
-    private const val FILENAME = "archivetune_saved_artworks.json"
+    private const val FILENAME = "yupipe_saved_artworks.json"
     private val json =
         Json {
             prettyPrint = true

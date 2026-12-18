@@ -1,7 +1,7 @@
-/*
+﻿/*
  * YuPipe (2026) | Modified work by MuwMix
  * YuPipe (2026)
- * © Rukamori — github.com/rukamori
+ * Â© Rukamori â€” github.com/rukamori
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
@@ -82,7 +82,7 @@ internal class YoutubeiQuickJsWorker(
                                 "await globalThis.YuPipeYoutubei.prepare(" +
                                     JSONObject.quote(requestJson) +
                                     ");",
-                            filename = "archivetune-prepare.js",
+                            filename = "yupipe-prepare.js",
                         )
                     }
                     runtime.gc()
@@ -96,7 +96,7 @@ internal class YoutubeiQuickJsWorker(
                                 "await globalThis.YuPipeYoutubei.resolvePrepared(" +
                                     JSONObject.quote(requestJson) +
                                     ");",
-                            filename = "archivetune-resolve.js",
+                            filename = "yupipe-resolve.js",
                         )
                     }
                     runtime.gc()
@@ -159,32 +159,32 @@ internal class YoutubeiQuickJsWorker(
         try {
             runtime.memoryLimit = JAVASCRIPT_MEMORY_LIMIT_BYTES
             runtime.maxStackSize = JAVASCRIPT_STACK_LIMIT_BYTES
-            runtime.asyncFunction<String, String>("__archiveTuneHttp") { request ->
+            runtime.asyncFunction<String, String>("__yupipeHttp") { request ->
                 httpClient.execute(request, activeRequestAuthentication)
             }
-            runtime.asyncFunction<String, String>("__archiveTunePlayerSource") { request ->
+            runtime.asyncFunction<String, String>("__yupipePlayerSource") { request ->
                 httpClient.executePlayerScript(request)
             }
-            runtime.asyncFunction<String, String?>("__archiveTuneVideoPoToken") { mediaId ->
+            runtime.asyncFunction<String, String?>("__yupipeVideoPoToken") { mediaId ->
                 activeVideoPoTokenProvider?.invoke(mediaId)
             }
-            runtime.asyncFunction<String, String?>("__archiveTuneCacheRead") { key ->
+            runtime.asyncFunction<String, String?>("__yupipeCacheRead") { key ->
                 diskCache.read(key)
             }
-            runtime.asyncFunction<String, Unit>("__archiveTuneCacheWrite") { request ->
+            runtime.asyncFunction<String, Unit>("__yupipeCacheWrite") { request ->
                 diskCache.write(request)
             }
-            runtime.asyncFunction<String, Unit>("__archiveTuneCacheRemove") { key ->
+            runtime.asyncFunction<String, Unit>("__yupipeCacheRemove") { key ->
                 diskCache.remove(key)
             }
-            runtime.asyncFunction<String, String>("__archiveTuneSha1") { value ->
+            runtime.asyncFunction<String, String>("__yupipeSha1") { value ->
                 MessageDigest
                     .getInstance("SHA-1")
                     .digest(value.toByteArray(Charsets.UTF_8))
                     .joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
             }
-            runtime.function("__archiveTuneUuid") { UUID.randomUUID().toString() }
-            runtime.function("__archiveTuneRandom") { arguments ->
+            runtime.function("__yupipeUuid") { UUID.randomUUID().toString() }
+            runtime.function("__yupipeRandom") { arguments ->
                 val size = (arguments.firstOrNull() as? Number)?.toInt()?.coerceIn(0, MAX_RANDOM_BYTES) ?: 0
                 ByteArray(size)
                     .also(secureRandom::nextBytes)

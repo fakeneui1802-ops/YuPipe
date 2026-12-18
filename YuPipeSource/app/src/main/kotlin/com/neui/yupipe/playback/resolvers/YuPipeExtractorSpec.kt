@@ -1,4 +1,4 @@
-/*
+﻿/*
  * YuPipe (2026) | Original work by MuwMix / GPL-3.0 License
  */
 
@@ -17,7 +17,7 @@ import com.neui.yupipe.moriextractor.YuPipeExtractorException
 import com.neui.yupipe.playback.MusicService
 import com.neui.yupipe.utils.AuthScopedCacheValue
 
-internal const val YuPipeExtractorCacheFingerprintPrefix = "archivetune_extractor:"
+internal const val YuPipeExtractorCacheFingerprintPrefix = "yupipe_extractor:"
 internal const val YuPipeExtractorCacheTtlMs = 5 * 60 * 1000L
 
 internal fun MusicService.resolveYuPipeExtractorDataSpec(

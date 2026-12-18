@@ -1,6 +1,6 @@
-/*
+﻿/*
  * YuPipe (2026)
- * © Rukamori — github.com/rukamori
+ * Â© Rukamori â€” github.com/rukamori
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
@@ -45,7 +45,7 @@ internal class QuickJsCipherWorker(
                     JSONObject.quote(requestJson) +
                     ");"
                 CipherTrace.log("JS_EXECUTE", "engine=QUICKJS operation=DECIPHER")
-                runtime.evaluate<String>(code, "archivetune-decipher.js")
+                runtime.evaluate<String>(code, "yupipe-decipher.js")
             } catch (cancellation: CancellationException) {
                 discardRuntime(runtime, cancellation)
                 throw cancellation
@@ -100,23 +100,23 @@ internal class QuickJsCipherWorker(
             runtime.memoryLimit = JAVASCRIPT_MEMORY_LIMIT_BYTES
             runtime.maxStackSize = JAVASCRIPT_STACK_LIMIT_BYTES
 
-            runtime.asyncFunction<String, String?>("__archiveTuneCacheRead") { key ->
+            runtime.asyncFunction<String, String?>("__yupipeCacheRead") { key ->
                 diskCache?.read(key)
             }
-            runtime.asyncFunction<String, Unit>("__archiveTuneCacheWrite") { request ->
+            runtime.asyncFunction<String, Unit>("__yupipeCacheWrite") { request ->
                 diskCache?.write(request)
             }
-            runtime.asyncFunction<String, Unit>("__archiveTuneCacheRemove") { key ->
+            runtime.asyncFunction<String, Unit>("__yupipeCacheRemove") { key ->
                 diskCache?.remove(key)
             }
-            runtime.asyncFunction<String, String>("__archiveTuneSha1") { value ->
+            runtime.asyncFunction<String, String>("__yupipeSha1") { value ->
                 MessageDigest
                     .getInstance("SHA-1")
                     .digest(value.toByteArray(Charsets.UTF_8))
                     .joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
             }
-            runtime.function("__archiveTuneUuid") { UUID.randomUUID().toString() }
-            runtime.function("__archiveTuneRandom") { arguments ->
+            runtime.function("__yupipeUuid") { UUID.randomUUID().toString() }
+            runtime.function("__yupipeRandom") { arguments ->
                 val size = (arguments.firstOrNull() as? Number)?.toInt()?.coerceIn(0, MAX_RANDOM_BYTES) ?: 0
                 ByteArray(size)
                     .also(secureRandom::nextBytes)
