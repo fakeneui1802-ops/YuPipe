@@ -21,7 +21,7 @@ cd YuPipeSource
 
 ## Notes
 
-- App id: e.muwmix.yupipe
+- App id: `com.neui.yupipe`e.muwmix.yupipe
 - Name: YuPipe
 - Min SDK: 26 / Target SDK: 35
 - Native modules (yuma_analysis, yumapass) require NDK + CMake installed in Android SDK.

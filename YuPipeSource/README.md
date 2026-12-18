@@ -11,7 +11,7 @@ This folder is the YuPipe app workspace.
 ## Identity
 
 - App name: YuPipe
-- Application ID: e.muwmix.yupipe
+- Application ID: `com.neui.yupipe`e.muwmix.yupipe
 - Namespace: e.muwmix.yuma (kept for source-package compatibility)
 - Version: 0.1.0 (1)
 

@@ -50,7 +50,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-    applicationId = "re.muwmix.yupipe"
+    applicationId = "com.neui.yupipe"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
